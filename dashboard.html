@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NexusAI — Dashboard</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+</head>
+<body class="dark-mode dashboard-page">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <a href="index.html" class="logo-3d">
+        <span class="logo-icon">⬡</span>
+        <span class="logo-text">NexusAI</span>
+      </a>
+      <button class="sidebar-toggle-btn" id="sidebarToggleBtn" title="Collapse">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+
+    <button class="new-chat-btn" onclick="startNewChat()">
+      <i class="fas fa-plus"></i> New Chat
+    </button>
+
+    <!-- AI MODE SELECTOR -->
+    <div class="mode-section">
+      <p class="sidebar-label">AI Mode</p>
+      <div class="mode-grid">
+        <button class="mode-btn active" data-mode="general" onclick="setMode(this,'general')">
+          <i class="fas fa-brain"></i> General
+        </button>
+        <button class="mode-btn" data-mode="code" onclick="setMode(this,'code')">
+          <i class="fas fa-code"></i> Coder
+        </button>
+        <button class="mode-btn" data-mode="creative" onclick="setMode(this,'creative')">
+          <i class="fas fa-paint-brush"></i> Creative
+        </button>
+        <button class="mode-btn" data-mode="analyst" onclick="setMode(this,'analyst')">
+          <i class="fas fa-chart-bar"></i> Analyst
+        </button>
+      </div>
+    </div>
+
+    <!-- CHAT HISTORY -->
+    <div class="history-section">
+      <p class="sidebar-label">Recent Chats</p>
+      <div class="chat-history" id="chatHistory"></div>
+    </div>
+
+    <!-- SIDEBAR FOOTER -->
+    <div class="sidebar-footer">
+      <div class="user-profile">
+        <div class="user-avatar" id="userAvatar">U</div>
+        <div class="user-info">
+          <span class="user-name" id="userName">User</span>
+          <span class="user-plan">Pro Plan</span>
+        </div>
+        <button class="user-menu-btn" onclick="toggleUserMenu()">
+          <i class="fas fa-ellipsis-v"></i>
+        </button>
+      </div>
+      <div class="user-dropdown hidden" id="userDropdown">
+        <a href="#"><i class="fas fa-user-cog"></i> Settings</a>
+        <a href="#" onclick="toggleTheme()"><i class="fas fa-moon"></i> Toggle Theme</a>
+        <a href="index.html" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN CHAT AREA -->
+  <main class="chat-main" id="chatMain">
+    <!-- TOP BAR -->
+    <div class="chat-topbar">
+      <button class="mobile-sidebar-btn" id="mobileSidebarBtn">
+        <i class="fas fa-bars"></i>
+      </button>
+      <div class="topbar-center">
+        <span class="mode-indicator" id="modeIndicator">
+          <i class="fas fa-brain"></i> General AI
+        </span>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-btn" onclick="toggleTheme()" title="Toggle Theme">
+          <i class="fas fa-moon" id="dashThemeIcon"></i>
+        </button>
+        <button class="icon-btn" onclick="exportChat()" title="Export Chat">
+          <i class="fas fa-download"></i>
+        </button>
+        <button class="icon-btn" onclick="clearChat()" title="Clear Chat">
+          <i class="fas fa-trash"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- WELCOME SCREEN -->
+    <div class="welcome-screen" id="welcomeScreen">
+      <div class="welcome-sphere">
+        <div class="ai-sphere small">
+          <div class="sphere-ring ring1"></div>
+          <div class="sphere-ring ring2"></div>
+          <div class="sphere-core"><i class="fas fa-brain"></i></div>
+        </div>
+      </div>
+      <h2>How can I help you today?</h2>
+      <p>Ask me anything — I'm your AI assistant powered by advanced language models.</p>
+      <div class="suggestion-chips">
+        <button class="chip" onclick="usePrompt(this)">✍️ Write a blog post about AI</button>
+        <button class="chip" onclick="usePrompt(this)">🔧 Debug my JavaScript code</button>
+        <button class="chip" onclick="usePrompt(this)">📊 Analyze market trends in tech</button>
+        <button class="chip" onclick="usePrompt(this)">🌍 Translate text to French</button>
+        <button class="chip" onclick="usePrompt(this)">🎨 Generate a creative story idea</button>
+        <button class="chip" onclick="usePrompt(this)">📧 Write a professional email</button>
+      </div>
+    </div>
+
+    <!-- MESSAGES -->
+    <div class="messages-container" id="messagesContainer"></div>
+
+    <!-- INPUT AREA -->
+    <div class="chat-input-area">
+      <div class="input-toolbar">
+        <button class="tool-btn" onclick="toggleVoice()" id="voiceBtn" title="Voice Input">
+          <i class="fas fa-microphone"></i>
+        </button>
+        <button class="tool-btn" title="Attach File">
+          <i class="fas fa-paperclip"></i>
+        </button>
+        <button class="tool-btn" title="Image">
+          <i class="fas fa-image"></i>
+        </button>
+      </div>
+      <div class="input-box-wrapper">
+        <textarea
+          id="chatInput"
+          placeholder="Message NexusAI... (Shift+Enter for new line)"
+          rows="1"
+          oninput="autoResize(this)"
+          onkeydown="handleKeydown(event)"
+        ></textarea>
+        <button class="send-btn" id="sendBtn" onclick="sendMessage()">
+          <i class="fas fa-paper-plane"></i>
+        </button>
+      </div>
+      <p class="input-note">NexusAI can make mistakes. Consider checking important info.</p>
+    </div>
+
+    <!-- VOICE OVERLAY -->
+    <div class="voice-overlay hidden" id="voiceOverlay">
+      <div class="voice-animation">
+        <div class="voice-ring vr1"></div>
+        <div class="voice-ring vr2"></div>
+        <div class="voice-ring vr3"></div>
+        <div class="voice-core"><i class="fas fa-microphone"></i></div>
+      </div>
+      <p>Listening... Speak now</p>
+      <button onclick="stopVoice()">Stop</button>
+    </div>
+  </main>
+
+  <!-- NOTIFICATION TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <script src="main.js"></script>
+</body>
+</html>

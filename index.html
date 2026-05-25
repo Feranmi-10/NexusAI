@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NexusAI — The Future of Intelligence</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+</head>
+<body class="dark-mode">
+
+  <!-- ===== PARTICLE CANVAS ===== -->
+  <canvas id="particleCanvas"></canvas>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-brand">
+      <div class="logo-3d">
+        <span class="logo-icon">⬡</span>
+        <span class="logo-text">NexusAI</span>
+      </div>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#features">Features</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" title="Toggle Theme">
+        <i class="fas fa-moon"></i>
+      </button>
+      <a href="auth.html" class="btn-outline">Login</a>
+      <a href="auth.html?mode=signup" class="btn-primary">Get Started</a>
+      <button class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section class="hero" id="hero">
+    <div class="hero-bg-orbs">
+      <div class="orb orb1"></div>
+      <div class="orb orb2"></div>
+      <div class="orb orb3"></div>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-badge animate-fadeInDown">
+        <span class="badge-dot"></span>
+        <span>🚀 Now with GPT-4o & Vision AI</span>
+      </div>
+
+      <h1 class="hero-title animate-fadeInUp">
+        The AI That Thinks
+        <span class="gradient-text typewriter" id="typewriter"></span>
+      </h1>
+
+      <p class="hero-subtitle animate-fadeInUp delay-1">
+        NexusAI is your intelligent companion — write, code, analyze, create,
+        and solve anything with the power of next-generation artificial intelligence.
+      </p>
+
+      <div class="hero-cta animate-fadeInUp delay-2">
+        <a href="auth.html?mode=signup" class="btn-primary btn-large glow-pulse">
+          <i class="fas fa-rocket"></i> Start Free Today
+        </a>
+        <a href="#features" class="btn-ghost btn-large">
+          <i class="fas fa-play-circle"></i> Watch Demo
+        </a>
+      </div>
+
+      <div class="hero-stats animate-fadeInUp delay-3">
+        <div class="stat">
+          <span class="stat-num" data-target="2500000">0</span>
+          <span class="stat-label">Users</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num" data-target="99">0</span><span class="stat-suffix">%</span>
+          <span class="stat-label">Uptime</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num" data-target="150">0</span><span class="stat-suffix">+</span>
+          <span class="stat-label">Countries</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num" data-target="4">0</span><span class="stat-suffix">.9★</span>
+          <span class="stat-label">Rating</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3D Floating AI Brain -->
+    <div class="hero-visual animate-fadeInRight">
+      <div class="ai-sphere-wrapper">
+        <div class="ai-sphere">
+          <div class="sphere-ring ring1"></div>
+          <div class="sphere-ring ring2"></div>
+          <div class="sphere-ring ring3"></div>
+          <div class="sphere-core">
+            <i class="fas fa-brain"></i>
+          </div>
+        </div>
+        <div class="floating-cards">
+          <div class="float-card card-a">
+            <i class="fas fa-code"></i> Code
+          </div>
+          <div class="float-card card-b">
+            <i class="fas fa-paint-brush"></i> Create
+          </div>
+          <div class="float-card card-c">
+            <i class="fas fa-chart-line"></i> Analyze
+          </div>
+          <div class="float-card card-d">
+            <i class="fas fa-language"></i> Translate
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-indicator">
+      <div class="scroll-mouse">
+        <div class="scroll-wheel"></div>
+      </div>
+      <span>Scroll to explore</span>
+    </div>
+  </section>
+
+  <!-- ===== TRUSTED BY ===== -->
+  <section class="trusted-section">
+    <p class="trusted-label">Trusted by teams at</p>
+    <div class="logo-marquee">
+      <div class="marquee-track">
+        <span>Google</span><span>Microsoft</span><span>OpenAI</span>
+        <span>Meta</span><span>Tesla</span><span>NASA</span>
+        <span>Spotify</span><span>Airbnb</span><span>Netflix</span>
+        <span>Google</span><span>Microsoft</span><span>OpenAI</span>
+        <span>Meta</span><span>Tesla</span><span>NASA</span>
+        <span>Spotify</span><span>Airbnb</span><span>Netflix</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FEATURES ===== -->
+  <section class="features-section" id="features">
+    <div class="section-header">
+      <div class="section-tag">✦ Features</div>
+      <h2 class="section-title">Everything You Need,<br/><span class="gradient-text">Powered by AI</span></h2>
+      <p class="section-subtitle">From writing to coding to analysis — NexusAI handles it all with superhuman speed and accuracy.</p>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card" data-tilt>
+        <div class="feature-icon-wrap" style="--icon-color:#6366f1">
+          <i class="fas fa-brain"></i>
+        </div>
+        <h3>Advanced Reasoning</h3>
+        <p>Multi-step reasoning with chain-of-thought processing for complex problems.</p>
+        <div class="feature-tag">GPT-4o</div>
+      </div>
+      <div class="feature-card featured-card" data-tilt>
+        <div class="feature-badge">⭐ Most Popular</div>
+        <div class="feature-icon-wrap" style="--icon-color:#06b6d4">
+          <i class="fas fa-comments"></i>
+        </div>
+        <h3>Real-time Chat</h3>
+        <p>Streaming responses with context memory up to 128K tokens per session.</p>
+        <div class="feature-tag">Live</div>
+      </div>
+      <div class="feature-card" data-tilt>
+        <div class="feature-icon-wrap" style="--icon-color:#10b981">
+          <i class="fas fa-code"></i>
+        </div>
+        <h3>Code Assistant</h3>
+        <p>Generate, debug, and explain code in 50+ programming languages instantly.</p>
+        <div class="feature-tag">Dev</div>
+      </div>
+      <div class="feature-card" data-tilt>
+        <div class="feature-icon-wrap" style="--icon-color:#f59e0b">
+          <i class="fas fa-image"></i>
+        </div>
+        <h3>Vision & Image AI</h3>
+        <p>Analyze images, generate art, and extract text from photos with precision.</p>
+        <div class="feature-tag">Vision</div>
+      </div>
+      <div class="feature-card" data-tilt>
+        <div class="feature-icon-wrap" style="--icon-color:#ec4899">
+          <i class="fas fa-microphone"></i>
+        </div>
+        <h3>Voice Interface</h3>
+        <p>Speak naturally to NexusAI and get instant spoken and text responses.</p>
+        <div class="feature-tag">Voice</div>
+      </div>
+      <div class="feature-card" data-tilt>
+        <div class="feature-icon-wrap" style="--icon-color:#8b5cf6">
+          <i class="fas fa-shield-alt"></i>
+        </div>
+        <h3>Privacy First</h3>
+        <p>End-to-end encrypted chats. Your data never trains our models.</p>
+        <div class="feature-tag">Secure</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HOW IT WORKS ===== -->
+  <section class="how-section">
+    <div class="section-header">
+      <div class="section-tag">✦ How It Works</div>
+      <h2 class="section-title">Get Started in <span class="gradient-text">3 Simple Steps</span></h2>
+    </div>
+    <div class="steps-container">
+      <div class="step-item">
+        <div class="step-number">01</div>
+        <div class="step-icon"><i class="fas fa-user-plus"></i></div>
+        <h3>Create Account</h3>
+        <p>Sign up free in under 30 seconds. No credit card required.</p>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-item">
+        <div class="step-number">02</div>
+        <div class="step-icon"><i class="fas fa-sliders-h"></i></div>
+        <h3>Choose AI Mode</h3>
+        <p>Pick from Chat, Code, Creative, or Analyst AI personas.</p>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-item">
+        <div class="step-number">03</div>
+        <div class="step-icon"><i class="fas fa-magic"></i></div>
+        <h3>Start Creating</h3>
+        <p>Type or speak your request and get instant AI-powered results.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PRICING ===== -->
+  <section class="pricing-section" id="pricing">
+    <div class="section-header">
+      <div class="section-tag">✦ Pricing</div>
+      <h2 class="section-title">Simple, <span class="gradient-text">Transparent Pricing</span></h2>
+      <p class="section-subtitle">Choose the plan that fits your needs. Upgrade or cancel anytime.</p>
+    </div>
+
+    <div class="pricing-toggle">
+      <span id="monthlyLabel" class="active-label">Monthly</span>
+      <label class="toggle-switch">
+        <input type="checkbox" id="billingToggle"/>
+        <span class="toggle-slider"></span>
+      </label>
+      <span id="annualLabel">Annual <span class="save-badge">Save 30%</span></span>
+    </div>
+
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <div class="plan-name">Starter</div>
+        <div class="plan-price">
+          <span class="currency">$</span>
+          <span class="amount monthly-price">0</span>
+          <span class="period">/mo</span>
+        </div>
+        <p class="plan-desc">Perfect for individuals getting started with AI.</p>
+        <ul class="plan-features">
+          <li><i class="fas fa-check"></i> 50 AI messages/day</li>
+          <li><i class="fas fa-check"></i> Basic Chat Mode</li>
+          <li><i class="fas fa-check"></i> 5 saved chats</li>
+          <li><i class="fas fa-check"></i> Community support</li>
+          <li class="disabled"><i class="fas fa-times"></i> Voice Input</li>
+          <li class="disabled"><i class="fas fa-times"></i> Vision AI</li>
+        </ul>
+        <a href="auth.html?mode=signup" class="btn-outline plan-btn">Get Started Free</a>
+      </div>
+
+      <div class="pricing-card popular-card">
+        <div class="popular-badge">🔥 Most Popular</div>
+        <div class="plan-name">Pro</div>
+        <div class="plan-price">
+          <span class="currency">$</span>
+          <span class="amount monthly-price" data-monthly="19" data-annual="13">19</span>
+          <span class="period">/mo</span>
+        </div>
+        <p class="plan-desc">For power users and professionals who need more.</p>
+        <ul class="plan-features">
+          <li><i class="fas fa-check"></i> Unlimited AI messages</li>
+          <li><i class="fas fa-check"></i> All AI Modes</li>
+          <li><i class="fas fa-check"></i> Unlimited saved chats</li>
+          <li><i class="fas fa-check"></i> Priority support</li>
+          <li><i class="fas fa-check"></i> Voice Input</li>
+          <li><i class="fas fa-check"></i> Vision AI</li>
+        </ul>
+        <a href="auth.html?mode=signup" class="btn-primary plan-btn glow-pulse">Start Pro Trial</a>
+      </div>
+
+      <div class="pricing-card">
+        <div class="plan-name">Enterprise</div>
+        <div class="plan-price">
+          <span class="currency">$</span>
+          <span class="amount monthly-price" data-monthly="79" data-annual="55">79</span>
+          <span class="period">/mo</span>
+        </div>
+        <p class="plan-desc">For teams and organizations at scale.</p>
+        <ul class="plan-features">
+          <li><i class="fas fa-check"></i> Everything in Pro</li>
+          <li><i class="fas fa-check"></i> Team workspace</li>
+          <li><i class="fas fa-check"></i> API Access</li>
+          <li><i class="fas fa-check"></i> Custom AI training</li>
+          <li><i class="fas fa-check"></i> SSO & Admin panel</li>
+          <li><i class="fas fa-check"></i> SLA guarantee</li>
+        </ul>
+        <a href="auth.html?mode=signup" class="btn-outline plan-btn">Contact Sales</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TESTIMONIALS ===== -->
+  <section class="testimonials-section" id="testimonials">
+    <div class="section-header">
+      <div class="section-tag">✦ Testimonials</div>
+      <h2 class="section-title">Loved by <span class="gradient-text">Thousands</span></h2>
+    </div>
+
+    <div class="testimonials-slider" id="testimonialsSlider">
+      <div class="testimonials-track" id="testimonialsTrack">
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>"NexusAI completely transformed how I write code. It's like having a senior developer available 24/7. Absolutely incredible product."</p>
+          <div class="reviewer">
+            <div class="reviewer-avatar">JD</div>
+            <div>
+              <strong>James Doe</strong>
+              <span>Senior Developer, Google</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>"I use NexusAI for marketing copy, email campaigns, and strategy. It saves me 10+ hours every week. Best investment I've made."</p>
+          <div class="reviewer">
+            <div class="reviewer-avatar" style="background:#06b6d4">SM</div>
+            <div>
+              <strong>Sarah Miller</strong>
+              <span>Marketing Director, Spotify</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>"The voice feature is phenomenal! I dictate my thoughts and NexusAI turns them into polished documents. Revolutionary technology."</p>
+          <div class="reviewer">
+            <div class="reviewer-avatar" style="background:#10b981">RK</div>
+            <div>
+              <strong>Raj Kumar</strong>
+              <span>Founder, TechStartup</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>"As a researcher, NexusAI helps me analyze data, summarize papers, and generate hypotheses faster than ever before."</p>
+          <div class="reviewer">
+            <div class="reviewer-avatar" style="background:#f59e0b">AL</div>
+            <div>
+              <strong>Anna Lee</strong>
+              <span>Research Scientist, MIT</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>"Our entire team uses NexusAI Enterprise. It has boosted our productivity by 300% and cut content creation costs in half."</p>
+          <div class="reviewer">
+            <div class="reviewer-avatar" style="background:#ec4899">MP</div>
+            <div>
+              <strong>Mike Parker</strong>
+              <span>CTO, InnovateCorp</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slider-dots" id="sliderDots"></div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section class="faq-section" id="faq">
+    <div class="section-header">
+      <div class="section-tag">✦ FAQ</div>
+      <h2 class="section-title">Got <span class="gradient-text">Questions?</span></h2>
+    </div>
+    <div class="faq-container">
+      <div class="faq-item">
+        <button class="faq-question">
+          Is NexusAI free to use?
+          <i class="fas fa-chevron-down"></i>
+        </button>
+        <div class="faq-answer">
+          <p>Yes! Our Starter plan is completely free with 50 messages per day. No credit card required to sign up.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">
+          What AI models power NexusAI?
+          <i class="fas fa-chevron-down"></i>
+        </button>
+        <div class="faq-answer">
+          <p>NexusAI is powered by GPT-4o and our custom fine-tuned models for specialized tasks like coding and analysis.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">
+          Is my data private and secure?
+          <i class="fas fa-chevron-down"></i>
+        </button>
+        <div class="faq-answer">
+          <p>Absolutely. All conversations are end-to-end encrypted. We never use your data to train AI models, and you can delete your history anytime.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">
+          Can I cancel my subscription anytime?
+          <i class="fas fa-chevron-down"></i>
+        </button>
+        <div class="faq-answer">
+          <p>Yes, you can cancel anytime from your account settings. No cancellation fees or hidden charges.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">
+          Does NexusAI support multiple languages?
+          <i class="fas fa-chevron-down"></i>
+        </button>
+        <div class="faq-answer">
+          <p>Yes! NexusAI supports 95+ languages for both input and output, making it truly global.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA BANNER ===== -->
+  <section class="cta-section">
+    <div class="cta-bg-orbs">
+      <div class="cta-orb cta-orb1"></div>
+      <div class="cta-orb cta-orb2"></div>
+    </div>
+    <div class="cta-content">
+      <h2>Ready to Experience the Future?</h2>
+      <p>Join 2.5 million users already using NexusAI to supercharge their work.</p>
+      <div class="cta-buttons">
+        <a href="auth.html?mode=signup" class="btn-primary btn-large glow-pulse">
+          <i class="fas fa-rocket"></i> Start Free — No Card Needed
+        </a>
+        <a href="auth.html" class="btn-ghost btn-large">
+          <i class="fas fa-sign-in-alt"></i> Login to Dashboard
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo-3d">
+          <span class="logo-icon">⬡</span>
+          <span class="logo-text">NexusAI</span>
+        </div>
+        <p>The next generation AI assistant for everyone.</p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-github"></i></a>
+          <a href="#"><i class="fab fa-linkedin"></i></a>
+          <a href="#"><i class="fab fa-discord"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <a href="#">Features</a>
+        <a href="#">Pricing</a>
+        <a href="#">Changelog</a>
+        <a href="#">Roadmap</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#">About</a>
+        <a href="#">Blog</a>
+        <a href="#">Careers</a>
+        <a href="#">Press</a>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Cookies</a>
+        <a href="#">Security</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 NexusAI. All rights reserved. Built with ❤️. Built by Feranmi Akinsola</p>
+    </div>
+  </footer>
+
+  <!-- Back to top -->
+  <button class="back-to-top" id="backToTop" title="Back to top">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <script src="main.js"></script>
+</body>
+</html>
